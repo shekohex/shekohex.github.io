@@ -77,6 +77,11 @@
       }
     });
 
+    const narrowScreen = window.matchMedia("(max-width: 40rem)");
+    const syncThemeMenu = () => (document.querySelector(".theme-switcher").open = !narrowScreen.matches);
+    narrowScreen.addEventListener("change", syncThemeMenu);
+    syncThemeMenu();
+
     document.querySelectorAll("[data-theme-summary]").forEach((summary) => {
       summary.textContent = `[${activeTheme}]`;
     });
